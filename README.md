@@ -12,7 +12,7 @@
 *Uncover hidden privilege escalation paths across AWS & GCP before attackers do.*
 
 <p align="center">
-  <a href="https://github.com/ITR-Shadowl/iam-pathfinder/.github/workflows/ci.yml"><img src="https://github.com/ITR-Shadowl/iam-pathfinder/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ITR-Shadowl/iam-pathfinder/actions/workflows/ci.yml"><img src="https://github.com/ITR-Shadowl/iam-pathfinder/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+" /></a>
   <a href="https://github.com/ITR-Shadowl/iam-pathfinder/stargazers"><img src="https://img.shields.io/github/stars/ITR-Shadowl/iam-pathfinder?style=social" alt="GitHub stars" /></a>
