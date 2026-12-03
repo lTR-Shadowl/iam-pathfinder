@@ -1,6 +1,6 @@
 # IAM Pathfinder
 
-[![CI](https://github.com/your-username/iam-pathfinder/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/iam-pathfinder/actions/workflows/ci.yml)
+[![CI](https://github.com/lTR-Shadowl/iam-pathfinder/actions/workflows/ci.yml/badge.svg)](https://github.com/lTR-Shadowl/iam-pathfinder/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 
@@ -28,7 +28,7 @@ IAM Snapshot (JSON) ─▶ Parsers (AWS / GCP) ─▶ Directed Permission Graph 
 ### 1. Installation
 
 ```bash
-git clone https://github.com/your-username/iam-pathfinder.git
+git clone https://github.com/lTR-Shadowl/iam-pathfinder.git
 cd iam-pathfinder
 python3 -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
