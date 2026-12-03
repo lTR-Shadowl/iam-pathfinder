@@ -12,27 +12,23 @@
 *Uncover hidden privilege escalation paths across AWS & GCP before attackers do.*
 
 <p align="center">
-  <a href="https://github.com/ITR-Shadowl/iam-pathfinder/actions/workflows/ci.yml"><img src="https://github.com/ITR-Shadowl/iam-pathfinder/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/lTR-Shadowl/iam-pathfinder/actions/workflows/ci.yml"><img src="https://github.com/lTR-Shadowl/iam-pathfinder/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-blue.svg" alt="Python 3.10+" /></a>
-  <a href="https://github.com/ITR-Shadowl/iam-pathfinder/stargazers"><img src="https://img.shields.io/github/stars/ITR-Shadowl/iam-pathfinder?style=social" alt="GitHub stars" /></a>
+  <a href="https://github.com/lTR-Shadowl/iam-pathfinder/stargazers"><img src="https://img.shields.io/github/stars/lTR-Shadowl/iam-pathfinder?style=social" alt="GitHub stars" /></a>
 </p>
 
-
-[Features](#-key-features) • [Live Demo](#-terminal-preview) • [Graph Engine](#-permission-graph-example) • [Quick Start](#-quick-start) • [Rules](#-detection-rules)
+[Why IAM Pathfinder](#-why-iam-pathfinder) • [Terminal Demo](#-terminal-preview) • [Graph Engine](#-permission-graph-example) • [Quick Start](#-quick-start) • [Rules](#-detection-rules)
 
 </div>
 
----
-
-> **⚠️ Ethical Use & Authorization Disclaimer**
+> [!WARNING]
+> **Ethical Use & Authorization Disclaimer**
 > **IAM Pathfinder** is built strictly for **authorized security audits, defensive architecture reviews, Purple Team exercises, and isolated lab environments**. It performs read-only analysis on exported IAM configuration snapshots and never executes live exploitation. Always obtain explicit written authorization before auditing any cloud environment.
-
----
 
 ## 🎯 Why IAM Pathfinder?
 
-Modern cloud environments fail not because of a single misconfiguration, but because of **chained permissions** (`User -> AssumeRole -> Policy -> Risky Action`). IAM Pathfinder builds a directed identity-to-permission graph in pure Python—no heavy Neo4j setup required—and highlights exact escalation paths alongside actionable least-privilege fixes.
+Modern cloud breaches rarely happen from a single misconfiguration—they happen through **chained permissions** (`User -> AssumeRole -> Policy -> Risky Action`). **IAM Pathfinder** builds a directed identity-to-permission graph in pure Python (no heavy Neo4j database required) to expose hidden escalation paths and provide immediate least-privilege remediations.
 
 ## 🖥 Terminal Preview
 
@@ -56,7 +52,7 @@ $ iam-pathfinder scan examples/aws_iam_snapshot.json
 
 ## 🕸 Permission Graph Example
 
-IAM Pathfinder automatically exports interactive **Mermaid** and **Graphviz DOT** graphs from your snapshots:
+IAM Pathfinder automatically exports interactive **Mermaid** and **Graphviz DOT** attack-path graphs from your cloud snapshots:
 
 ```mermaid
 flowchart LR
@@ -74,12 +70,12 @@ flowchart LR
 - **Multi-Cloud Snapshot Parsing:** Auto-detects and parses **AWS IAM** (`Users`, `Roles`, `Policies`, `AssumeRolePolicyDocument`) and **GCP IAM** (`bindings`, `members`, `roles`, `permissions`) JSON exports.
 - **Zero-Dependency Graph Traversal:** Pure-Python BFS pathfinder traces multi-hop `AssumeRole` and trust chains in milliseconds.
 - **Declarative YAML Rule Engine:** Customize or add new risk signatures in `rules/iam_risk_rules.yaml` without touching Python code.
-- **Executive & DevSecOps Reports:** Export findings as **Rich Terminal Tables**, **JSON** (for CI/CD pipelines), **Standalone Dark-Mode HTML**, **Mermaid**, or **Graphviz `.dot`**.
+- **Multi-Format Reporting:** Export findings as **Rich Terminal Tables**, **JSON** (for CI/CD pipelines), **Standalone Dark-Mode HTML**, **Mermaid**, or **Graphviz `.dot`**.
 
 ## 🚀 Quick Start
 
 ```bash
-git clone [https://github.com/ITR-Shadowl/iam-pathfinder.git](https://github.com/ITR-Shadowl/iam-pathfinder.git)
+git clone [https://github.com/lTR-Shadowl/iam-pathfinder.git](https://github.com/lTR-Shadowl/iam-pathfinder.git)
 cd iam-pathfinder
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
