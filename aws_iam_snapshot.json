@@ -1,0 +1,111 @@
+{
+  "AccountId": "123456789012",
+  "Users": [
+    {
+      "UserName": "ci-deploy-bot",
+      "Arn": "arn:aws:iam::123456789012:user/ci-deploy-bot",
+      "AttachedPolicies": ["DeployerBasePolicy"],
+      "AssumeRoles": ["arn:aws:iam::123456789012:role/AppDeploymentRole"]
+    },
+    {
+      "UserName": "readonly-auditor",
+      "Arn": "arn:aws:iam::123456789012:user/readonly-auditor",
+      "AttachedPolicies": ["SecurityAuditReadOnly"],
+      "AssumeRoles": []
+    },
+    {
+      "UserName": "legacy-admin",
+      "Arn": "arn:aws:iam::123456789012:user/legacy-admin",
+      "AttachedPolicies": ["LegacyFullAdmin"],
+      "AssumeRoles": []
+    }
+  ],
+  "Roles": [
+    {
+      "RoleName": "AppDeploymentRole",
+      "Arn": "arn:aws:iam::123456789012:role/AppDeploymentRole",
+      "AttachedPolicies": ["LambdaBuilderPolicy"],
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "arn:aws:iam::123456789012:user/ci-deploy-bot"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      }
+    },
+    {
+      "RoleName": "VendorSupportRole",
+      "Arn": "arn:aws:iam::123456789012:role/VendorSupportRole",
+      "AttachedPolicies": ["PolicyMaintainer"],
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": "*"
+            },
+            "Action": "sts:AssumeRole"
+          }
+        ]
+      }
+    }
+  ],
+  "Policies": {
+    "DeployerBasePolicy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["sts:AssumeRole", "s3:GetObject"],
+          "Resource": "*"
+        }
+      ]
+    },
+    "SecurityAuditReadOnly": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["ec2:DescribeInstances", "iam:GetPolicy", "s3:ListAllMyBuckets"],
+          "Resource": "*"
+        }
+      ]
+    },
+    "LegacyFullAdmin": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": "*",
+          "Resource": "*"
+        }
+      ]
+    },
+    "LambdaBuilderPolicy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["iam:PassRole", "lambda:CreateFunction", "logs:CreateLogGroup"],
+          "Resource": "*"
+        }
+      ]
+    },
+    "PolicyMaintainer": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": ["iam:CreatePolicyVersion", "iam:SetDefaultPolicyVersion"],
+          "Resource": "*"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+rules:
+  - id: IAM-AWS-001
+    provider: aws
+    title: Full Administrative Wildcard Permission
+    severity: CRITICAL
+    category: Over-Privileged Identity
+    description: Principal holds '*:*' or '*' action on '*' resource, granting unrestricted administrative control.
+    required_permissions:
+      - "*"
+    wildcard_resource: true
+    remediation: Replace wildcard '*:*' policies with scoped service-specific actions and explicit resource ARNs.
+
+  - id: IAM-AWS-002
+    provider: aws
+    title: Policy Version Manipulation Risk
+    severity: HIGH
+    category: IAM Privilege Governance
+    description: Principal can create and set default IAM policy versions, potentially altering effective permissions on attached roles.
+    required_permissions:
+      - "iam:CreatePolicyVersion"
+    optional_permissions:
+      - "iam:SetDefaultPolicyVersion"
+    remediation: Restrict iam:CreatePolicyVersion to dedicated CI/CD governance roles with MFA and approval gates.
+
+  - id: IAM-AWS-003
+    provider: aws
+    title: Unrestricted PassRole with Compute Provisioning
+    severity: HIGH
+    category: Indirect Role Delegation
+    description: Principal can pass IAM roles to compute services (EC2/Lambda) without iam:PassedToService or resource ARN constraints.
+    required_permissions:
+      - "iam:PassRole"
+    any_of_permissions:
+      - "ec2:RunInstances"
+      - "lambda:CreateFunction"
+      - "ecs:RunTask"
+    remediation: Add Condition blocks using iam:PassedToService and restrict iam:PassRole Resource to specific least-privilege role ARNs.
+
+  - id: IAM-AWS-004
+    provider: aws
+    title: Direct Policy Attachment Capability
+    severity: HIGH
+    category: IAM Privilege Governance
+    description: Principal can attach managed policies to users or roles, bypassing intended permission boundaries.
+    any_of_permissions:
+      - "iam:AttachUserPolicy"
+      - "iam:AttachRolePolicy"
+      - "iam:PutUserPolicy"
+      - "iam:PutRolePolicy"
+    remediation: Enforce IAM Permission Boundaries and limit policy attachment actions to automated IaC pipelines.
+
+  - id: IAM-AWS-005
+    provider: aws
+    title: Broad Trust Policy Without ExternalId or Condition
+    severity: MEDIUM
+    category: Cross-Account / Service Trust
+    description: Role trust policy allows broad assumption (wildcard principal or unconditioned cross-account trust).
+    check_type: trust_policy
+    remediation: Scope AssumeRolePolicyDocument Principal to exact account/role ARNs and require sts:ExternalId or MFA conditions.
+
+  - id: IAM-GCP-001
+    provider: gcp
+    title: Primitive Owner or Editor Role Assignment
+    severity: CRITICAL
+    category: Over-Privileged Identity
+    description: Member is bound to primitive roles/owner or roles/editor, violating least-privilege isolation.
+    any_of_roles:
+      - "roles/owner"
+      - "roles/editor"
+    remediation: Replace primitive roles with granular predefined or custom IAM roles scoped to specific services.
+
+  - id: IAM-GCP-002
+    provider: gcp
+    title: Service Account Impersonation & Token Creation
+    severity: HIGH
+    category: Indirect Role Delegation
+    description: Member can mint access tokens or impersonate service accounts via iam.serviceAccounts.getAccessToken or actAs.
+    any_of_permissions:
+      - "iam.serviceAccounts.getAccessToken"
+      - "iam.serviceAccounts.actAs"
+      - "iam.serviceAccounts.implicitDelegation"
+    remediation: Restrict roles/iam.serviceAccountTokenCreator and roles/iam.serviceAccountUser to specific target service accounts using IAM Conditions.
+
+  - id: IAM-GCP-003
+    provider: gcp
+    title: Project-Wide IAM Policy Modification
+    severity: HIGH
+    category: IAM Privilege Governance
+    description: Member can modify project-level IAM bindings (resourcemanager.projects.setIamPolicy).
+    required_permissions:
+      - "resourcemanager.projects.setIamPolicy"
+    remediation: Limit setIamPolicy to organization-level security automation accounts and monitor changes via Cloud Audit Logs.

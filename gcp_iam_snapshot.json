@@ -1,0 +1,36 @@
+{
+  "project_id": "prod-finops-analytics",
+  "bindings": [
+    {
+      "role": "roles/owner",
+      "members": [
+        "user:ops-lead@example.com"
+      ],
+      "permissions": [
+        "resourcemanager.projects.setIamPolicy",
+        "iam.serviceAccounts.actAs",
+        "compute.instances.create"
+      ]
+    },
+    {
+      "role": "roles/iam.serviceAccountTokenCreator",
+      "members": [
+        "serviceAccount:etl-runner@prod-finops-analytics.iam.gserviceaccount.com"
+      ],
+      "permissions": [
+        "iam.serviceAccounts.getAccessToken",
+        "iam.serviceAccounts.signBlob"
+      ]
+    },
+    {
+      "role": "roles/viewer",
+      "members": [
+        "user:analyst@example.com"
+      ],
+      "permissions": [
+        "bigquery.datasets.get",
+        "storage.buckets.list"
+      ]
+    }
+  ]
+}
